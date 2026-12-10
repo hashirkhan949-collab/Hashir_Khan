@@ -56,7 +56,7 @@ export default function Expertise() {
                 {String(i + 1).padStart(2, '0')}
               </span>
               <h3 className="text-xl font-semibold transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-2 sm:col-span-5 sm:text-2xl">
-                {e.title}
+                <span data-title className="hover-gradient-text">{e.title}</span>
               </h3>
               <p className="max-w-md text-sm leading-relaxed text-fog sm:col-span-6">{e.text}</p>
             </li>

@@ -85,7 +85,7 @@ export default function Projects() {
                 onClick={() => setFilter(c)}
                 aria-pressed={on}
                 className={
-                  'rounded-full border px-4 py-2 text-xs font-medium transition-colors ' +
+                  'btn-grad rounded-full border px-4 py-2 text-xs font-medium transition-colors ' +
                   (on
                     ? 'border-violet bg-violet text-snow'
                     : 'border-edge text-fog hover:border-violet/60 hover:text-snow')

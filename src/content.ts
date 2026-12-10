@@ -84,3 +84,48 @@ export const EXPERTISE = [
   { title: '3D Modeling and Environments', text: '3D model and texture optimisation, and visual placement inside Unity.' },
   { title: 'AI Video Production', text: 'AI-assisted workflows, including the Black Myth Wukong cinematic trailer concept.' },
 ]
+
+// ---- Hero v3 (layout and copy from the reference the user supplied) ----
+export const HERO = {
+  eyebrow: '01 · Portfolio 2026',
+  lines: ['Interfaces,', 'worlds & motion', 'that feel'],
+  accent: 'alive.',
+  roles: ['Lead 2D/3D Animator', 'Game UI/UX Designer'],
+  summary:
+    'A multidisciplinary digital designer combining interface design, motion, animation, 3D environments and AI-powered creative workflows.',
+  basedIn: 'Pakistan',
+}
+
+export const DISCIPLINES = ['UI/UX Design', 'Game UI/UX', '2D Animation', '3D Animation', 'Motion Graphics', '3D Modeling', 'AI Video']
+
+// ---- About v2: editorial scroll story (facts only from the existing content) ----
+export const ABOUT_STORY = {
+  label: 'About me',
+  paragraphs: [
+    'I’m Hashir Ahmed Khan, a multidisciplinary designer working across UI/UX, game interfaces, 2D/3D animation and motion graphics, from concept to shipped product.',
+    'I combine visual storytelling, interface design and animation to build engaging digital experiences: HUDs, menus and onboarding flows, cinematic game trailers, product UI and 3D environments.',
+    'My workflow also brings in emerging AI tools, to explore new possibilities in design, animation and visual production.',
+  ],
+  // verified numbers from the previous portfolio (see STATS / EXPERIENCE above)
+  stats: [
+    { value: 8, suffix: '+', label: 'Years of experience' },
+    { value: 4, suffix: '', label: 'Studios & agencies' },
+    { value: 2, suffix: '', label: 'Industry awards' },
+  ],
+} as const
+
+// Best work: neutral labels until verified project titles are available.
+export const BEST_WORK = [
+  { url: 'https://youtu.be/bZO5s_Tp6s0', label: 'Project 01' },
+  { url: 'https://youtu.be/mUEk85qval8', label: 'Project 02' },
+  { url: 'https://youtu.be/gGVFJD1hDBM', label: 'Project 03' },
+  { url: 'https://youtu.be/kjBqx8OD2dU', label: 'Project 04' },
+] as const
+
+// UI/UX destinations: add `href` when a real deployed link exists; until then it shows as coming soon.
+export const UIUX_DESTINATIONS: readonly { title: string; text: string; href?: string }[] = [
+  { title: 'Live Website', text: 'Direct link to the deployed website.' },
+  { title: 'Live Dashboard', text: 'Direct link to the deployed dashboard.' },
+  { title: 'UI/UX Case Studies', text: 'Detailed design decisions and process.' },
+  { title: 'Interactive Prototypes', text: 'Clickable prototypes, when available.' },
+]

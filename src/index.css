@@ -15,6 +15,7 @@
   /* v2 tokens: premium dark / violet + cyan */
   --color-navy-950: #05060f;
   --color-navy-900: #0a0d1f;
+  --color-panel: #101525;
   --color-navy-800: #121733;
   --color-edge: #232a52;
   --color-violet: #8b5cf6;
@@ -46,15 +47,15 @@ body {
 /* soft colour glows behind the hero; the only gradients on the page */
 .hero-glow {
   background:
-    radial-gradient(60rem 40rem at 85% 0%, rgb(139 92 246 / 0.28), transparent 60%),
+    radial-gradient(56rem 36rem at 30% 0%, rgb(139 92 246 / 0.26), transparent 60%),
     radial-gradient(50rem 34rem at 0% 55%, rgb(34 166 213 / 0.16), transparent 60%),
-    radial-gradient(40rem 28rem at 60% 100%, rgb(224 64 154 / 0.1), transparent 60%);
+    radial-gradient(40rem 28rem at 20% 100%, rgb(224 64 154 / 0.1), transparent 60%);
 }
 
 .reel-frame {
   box-shadow:
-    0 0 0 1px rgb(139 92 246 / 0.45),
-    0 2.5rem 6rem -1.5rem rgb(139 92 246 / 0.45),
+    0 0 0 1px rgb(139 92 246 / 0.6),
+    0 2.5rem 6rem -1.5rem rgb(139 92 246 / 0.6),
     0 0 8rem -2rem rgb(34 166 213 / 0.35);
 }
 
@@ -68,4 +69,120 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* hero v3 */
+.text-accent-gradient {
+  background: linear-gradient(90deg, var(--color-violet), var(--color-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* portrait melts into the page.
+   The asset is a real alpha cutout (background removed, original pixels kept), so
+   no blend modes or colour overlays touch the face. Masks only shape the bleed:
+   the left shoulder dissolves sideways and the torso fades progressively into navy. */
+.portrait-mask {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.55) 12%, #000 30%),
+    linear-gradient(to top, transparent 0%, rgb(0 0 0 / 0.35) 14%, rgb(0 0 0 / 0.8) 30%, #000 46%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.55) 12%, #000 30%),
+    linear-gradient(to top, transparent 0%, rgb(0 0 0 / 0.35) 14%, rgb(0 0 0 / 0.8) 30%, #000 46%);
+  mask-composite: intersect;
+}
+@media (max-width: 1023px) {
+  .portrait-mask {
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 45%);
+    mask-image: linear-gradient(to top, transparent 0%, #000 45%);
+  }
+}
+
+/* fine film grain: subtle background texture behind everything in the hero */
+.hero-grain {
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* About morph video: the footage sits on a solid near-navy backdrop, so the outer
+   band dissolves into the page; the object (and its own glow) stays fully visible */
+.video-bleed {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Expertise headings: white at rest; on row hover the white fades out and reveals a
+   violet -> blue -> cyan gradient clipped to the glyphs (color is animatable,
+   background-image is not, so the gradient is always there underneath) */
+.hover-gradient-text {
+  background-image: linear-gradient(90deg, var(--color-violet) 0%, #4f7cf7 50%, var(--color-cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: var(--color-snow);
+  transition: color 350ms ease;
+}
+.group:hover .hover-gradient-text,
+.group:focus-within .hover-gradient-text {
+  color: transparent;
+}
+
+/* Capability cards: ambient violet/cyan glow behind the hovered card (hover devices only) */
+.cap-glow__layer {
+  display: none; /* touch devices: no glow layer at all */
+  position: absolute;
+  inset: -1.75rem;
+  border-radius: 2.5rem;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(26px);
+  background:
+    radial-gradient(40% 45% at var(--gx, 50%) var(--gy, 50%), rgb(139 92 246 / 0.6), transparent 70%),
+    radial-gradient(60% 60% at 30% 35%, rgb(139 92 246 / 0.42), transparent 70%),
+    radial-gradient(55% 55% at 75% 70%, rgb(34 166 213 / 0.36), transparent 70%);
+  transition: opacity 350ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cap-glow__layer {
+    display: block;
+  }
+  .cap-glow:hover .cap-glow__layer {
+    opacity: 1;
+  }
+}
+
+/* Buttons: default look untouched; while pressed (or when a toggle is on) a violet -> blue -> cyan
+   fill fades in, same spectrum as the hero's "alive." (an opacity layer, since gradients can't transition) */
+.btn-grad {
+  position: relative;
+  isolation: isolate;
+}
+.btn-grad::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: linear-gradient(90deg, var(--color-violet) 0%, #4f7cf7 50%, var(--color-cyan) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+.btn-grad:active::before,
+.btn-grad[aria-pressed='true']::before {
+  opacity: 1;
+  transition-duration: 120ms;
+}
+.btn-grad:active,
+.btn-grad[aria-pressed='true'] {
+  color: var(--color-snow);
 }

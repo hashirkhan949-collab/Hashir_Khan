@@ -5,11 +5,52 @@ import { CAPABILITIES, EXPERIENCE, STATS, TOOLS } from '../content'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const TILT_MAX = 8 // degrees
+
+/** Cursor-driven 3D tilt + glow hot spot for the capability cards (fine pointers only). */
+function bindTilt(wrapper: HTMLElement): () => void {
+  const card = wrapper.querySelector<HTMLElement>('[data-tilt]')
+  if (!card) return () => {}
+  gsap.set(card, { transformPerspective: 900, transformStyle: 'preserve-3d' })
+  const rx = gsap.quickTo(card, 'rotationX', { duration: 0.45, ease: 'power3.out' })
+  const ry = gsap.quickTo(card, 'rotationY', { duration: 0.45, ease: 'power3.out' })
+  let rect = wrapper.getBoundingClientRect()
+
+  const enter = () => (rect = wrapper.getBoundingClientRect())
+  const move = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') return
+    const nx = (e.clientX - rect.left) / rect.width // 0..1
+    const ny = (e.clientY - rect.top) / rect.height
+    ry((nx - 0.5) * 2 * TILT_MAX) // cursor right -> right edge tips away
+    rx((0.5 - ny) * 2 * TILT_MAX) // cursor top -> top edge tips away
+    wrapper.style.setProperty('--gx', `${nx * 100}%`)
+    wrapper.style.setProperty('--gy', `${ny * 100}%`)
+  }
+  const leave = () => {
+    rx(0)
+    ry(0)
+  }
+  wrapper.addEventListener('pointerenter', enter)
+  wrapper.addEventListener('pointermove', move, { passive: true })
+  wrapper.addEventListener('pointerleave', leave)
+  return () => {
+    wrapper.removeEventListener('pointerenter', enter)
+    wrapper.removeEventListener('pointermove', move)
+    wrapper.removeEventListener('pointerleave', leave)
+    gsap.set(card, { clearProps: 'transform,transformStyle' })
+  }
+}
+
 export default function Experience() {
   const root = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
     const mm = gsap.matchMedia()
+
+    mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+      const unbind = gsap.utils.toArray<HTMLElement>('[data-cap]', root.current).map(bindTilt)
+      return () => unbind.forEach((fn) => fn())
+    })
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
@@ -61,7 +102,7 @@ export default function Experience() {
   }, [])
 
   return (
-    <section id="experience" ref={root} className="scroll-mt-16 border-t border-edge/60 py-24 lg:py-32">
+    <section id="experience" ref={root} className="scroll-mt-16 overflow-x-clip border-t border-edge/60 py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <p data-head className="text-xs font-medium uppercase tracking-[0.3em] text-cyan">
           Experience and skills
@@ -115,15 +156,19 @@ export default function Experience() {
           </ul>
         </div>
 
-        <div data-caps className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-caps className="mt-16 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CAPABILITIES.map((c) => (
-            <div key={c.title} data-cap className="rounded-2xl border border-edge bg-navy-900 p-6">
-              <h3 className="text-base font-semibold">{c.title}</h3>
-              <ul className="mt-4 space-y-2 text-sm text-fog">
-                {c.items.map((i) => (
-                  <li key={i}>{i}</li>
-                ))}
-              </ul>
+            // wrapper owns the entrance tween; glow is a sibling layer painted under the card
+            <div key={c.title} data-cap className="cap-glow group relative h-full">
+              <span aria-hidden="true" className="cap-glow__layer" />
+              <div data-tilt className="relative h-full rounded-2xl border border-edge bg-navy-900 p-6 text-left">
+                <h3 className="text-base font-semibold">{c.title}</h3>
+                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-fog">
+                  {c.items.map((i) => (
+                    <li key={i}>{i}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))}
         </div>
