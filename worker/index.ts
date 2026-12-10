@@ -63,8 +63,12 @@ async function contact(request: Request, env: Env): Promise<Response> {
       }),
     })
     if (!res.ok) {
-      console.error('Resend error', await res.text())
-      return json({ error: 'Email could not be sent.' }, 502)
+      // Resend errors are { statusCode, name, message } and never echo the API key,
+      // so the reason is safe to log and to return for diagnosis
+      const detail = (await res.json().catch(() => ({}))) as { name?: string; message?: string }
+      const reason = `${res.status} ${detail.name ?? 'error'}: ${detail.message ?? 'no message'}`
+      console.error('Resend rejected the email:', reason)
+      return json({ error: 'Email could not be sent.', reason }, 502)
     }
   } catch (err) {
     console.error('Network error', err)
