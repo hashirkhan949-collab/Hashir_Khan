@@ -1,0 +1,23 @@
+# Security headers for every static response (pages, JS, CSS, images, video).
+# Cloudflare Workers Static Assets applies this file; /api/* responses get the
+# same headers from worker/index.ts, because the Worker answers those itself.
+#
+# HSTS: one year, no includeSubDomains and no preload, so a future custom domain's
+# other subdomains are never forced to HTTPS by this site.
+#
+# Clickjacking is enforced (X-Frame-Options + CSP frame-ancestors). The full CSP is
+# Report-Only for now: violations show in the browser console, nothing is blocked.
+# frame-ancestors is ignored inside Report-Only, which is why it is enforced separately.
+#
+# The two sha256 hashes are the same inline theme script in index.html:
+#   ZjS0... = LF line endings (Cloudflare's Linux build, i.e. production)
+#   fJHf... = CRLF line endings (local Windows builds)
+# If that script changes, both hashes must be recomputed.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com 'sha256-ZjS0AF86APfztUs3BX1IrpbE4GfFx1x+K+iKk0s+wN4=' 'sha256-fJHfPptqY8vxT1efjlR/qCIYunoz9vj2uQgRDlVN/xw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; media-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
