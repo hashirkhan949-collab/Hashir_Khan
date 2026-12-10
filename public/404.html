@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found — Hashir Ahmed Khan</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background:
+          radial-gradient(60rem 40rem at 80% -10%, rgb(139 92 246 / 0.18), transparent 60%),
+          radial-gradient(40rem 30rem at 0% 110%, rgb(34 166 213 / 0.12), transparent 60%),
+          #05060f;
+        color: #ffffff;
+        font-family: "Sora", system-ui, sans-serif;
+      }
+      main { max-width: 36rem; text-align: center; }
+      .code {
+        margin: 0;
+        font-size: clamp(5rem, 18vw, 9rem);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        background: linear-gradient(90deg, #8b5cf6, #22a6d5);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      h1 { margin: 1.5rem 0 0; font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 600; letter-spacing: -0.02em; }
+      p { margin: 1rem 0 0; color: #b4b9d6; font-size: 1.0625rem; line-height: 1.6; }
+      a.home {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 2.25rem;
+        padding: 0.8rem 1.75rem;
+        border-radius: 999px;
+        background: #7c3aed;
+        color: #ffffff;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.2s ease-out;
+      }
+      a.home:hover { background: #6d28d9; }
+      a.home:focus-visible { outline: 2px solid #22a6d5; outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) { a.home { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="code" aria-hidden="true">404</p>
+      <h1>Page not found</h1>
+      <p>The page you are looking for does not exist or has moved.</p>
+      <a class="home" href="/">Back to the portfolio <span aria-hidden="true">→</span></a>
+    </main>
+  </body>
+</html>

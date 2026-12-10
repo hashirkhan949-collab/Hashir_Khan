@@ -1,12 +1,13 @@
 {
-  "name": "hashir-portfolio-2026",
+  "name": "hashir",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-07",
   "observability": { "enabled": true },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    // unknown paths get public/404.html with a real 404 status (the site has no client-side routes)
+    "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
   // contact form: 5 requests per 60 s per visitor IP. Approximate and per Cloudflare
