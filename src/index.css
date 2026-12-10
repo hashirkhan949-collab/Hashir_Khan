@@ -23,8 +23,39 @@
   --color-magenta: #e0409a;
   --color-snow: #ffffff;
   --color-fog: #b4b9d6; /* body text on navy: 9.6:1 */
+  /* fixed in both themes: text/scrims that sit on video, thumbnails or violet fills */
+  --color-onmedia: #ffffff;
+  --color-scrim: #05060f;
   --font-sora: "Sora", system-ui, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light theme: same roles, re-valued (dark stays the approved default) */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-navy-950: #f7f8fc; /* page */
+  --color-navy-900: #ffffff; /* raised surfaces */
+  --color-panel: #ffffff;
+  --color-navy-800: #eef0f7;
+  --color-edge: #e2e5ef;
+  --color-snow: #111827; /* primary text */
+  --color-fog: #596174; /* secondary text: 6.1:1 on #f7f8fc */
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* brief cross-fade while switching themes only (never during scroll animations) */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 350ms ease,
+    border-color 350ms ease,
+    color 350ms ease,
+    fill 350ms ease,
+    stroke 350ms ease !important;
 }
 
 html {
@@ -41,7 +72,7 @@ body {
 
 ::selection {
   background: var(--color-violet);
-  color: var(--color-snow);
+  color: var(--color-onmedia);
 }
 
 /* soft colour glows behind the hero; the only gradients on the page */
@@ -184,5 +215,34 @@ body {
 }
 .btn-grad:active,
 .btn-grad[aria-pressed='true'] {
-  color: var(--color-snow);
+  color: var(--color-onmedia);
+}
+
+/* ---- light theme adjustments that tokens alone can't express ---- */
+/* the morph footage has a baked near-black backdrop: present it as a dark screen instead of bleeding */
+:root[data-theme='light'] .video-bleed {
+  -webkit-mask-image: none;
+  mask-image: none;
+  border-radius: 1.5rem;
+  background: var(--color-scrim);
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(17 24 39 / 0.35);
+}
+:root[data-theme='light'] .hero-glow {
+  opacity: 0.75;
+}
+:root[data-theme='light'] .hero-grain {
+  opacity: 0.035;
+  filter: invert(1);
+}
+:root[data-theme='light'] [data-pill] {
+  box-shadow: 0 1rem 2.5rem -1.25rem rgb(17 24 39 / 0.25);
+}
+:root[data-theme='light'] .reel-frame {
+  box-shadow:
+    0 0 0 1px rgb(139 92 246 / 0.45),
+    0 2rem 4rem -1.5rem rgb(139 92 246 / 0.35);
+}
+/* small cyan labels need 4.5:1 on the light page; gradients keep the brand cyan */
+:root[data-theme='light'] .text-cyan {
+  color: #08729a;
 }

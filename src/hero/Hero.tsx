@@ -118,12 +118,12 @@ export default function Hero() {
             <div data-fade className="mt-9 flex items-center">
               <a
                 href="#work"
-                className="btn-grad group flex items-center gap-4 rounded-full bg-violet py-2.5 pl-7 pr-2.5 text-base font-medium text-snow shadow-[0_1rem_3rem_-1rem_rgb(139_92_246_/_0.7)] transition-transform duration-300 hover:-translate-y-0.5"
+                className="btn-grad group flex items-center gap-4 rounded-full bg-violet py-2.5 pl-7 pr-2.5 text-base font-medium text-onmedia shadow-[0_1rem_3rem_-1rem_rgb(139_92_246_/_0.7)] transition-transform duration-300 hover:-translate-y-0.5"
               >
                 Explore My Work
                 <span
                   aria-hidden="true"
-                  className="flex size-10 items-center justify-center rounded-full bg-snow/20 transition-transform duration-500 group-hover:rotate-[-45deg]"
+                  className="flex size-10 items-center justify-center rounded-full bg-onmedia/20 transition-transform duration-500 group-hover:rotate-[-45deg]"
                 >
                   ↘
                 </span>

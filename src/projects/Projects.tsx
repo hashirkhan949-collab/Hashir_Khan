@@ -87,7 +87,7 @@ export default function Projects() {
                 className={
                   'btn-grad rounded-full border px-4 py-2 text-xs font-medium transition-colors ' +
                   (on
-                    ? 'border-violet bg-violet text-snow'
+                    ? 'border-violet bg-violet text-onmedia'
                     : 'border-edge text-fog hover:border-violet/60 hover:text-snow')
                 }
               >
@@ -119,22 +119,22 @@ export default function Projects() {
                   className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.07]"
                 />
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/30 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-scrim via-scrim/30 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100" />
 
-              <span className="absolute left-4 top-4 rounded-full bg-navy-950/70 px-3 py-1 text-[11px] font-medium text-snow backdrop-blur">
+              <span className="absolute left-4 top-4 rounded-full bg-scrim/70 px-3 py-1 text-[11px] font-medium text-onmedia backdrop-blur">
                 {p.category}
               </span>
               <span
                 aria-hidden="true"
-                className="absolute right-4 top-4 flex size-9 -translate-y-1 items-center justify-center rounded-full bg-violet text-sm text-snow opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
+                className="absolute right-4 top-4 flex size-9 -translate-y-1 items-center justify-center rounded-full bg-violet text-sm text-onmedia opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
               >
                 ↗
               </span>
 
               <div className="absolute inset-x-0 bottom-0 p-5">
                 <p className="text-xs text-cyan">{p.year}</p>
-                <h3 className="mt-1 text-lg font-semibold leading-snug text-snow">{p.title}</h3>
-                <p className="mt-1 max-h-0 overflow-hidden text-sm text-fog opacity-0 transition-all duration-500 group-hover:max-h-12 group-hover:opacity-100">
+                <h3 className="mt-1 text-lg font-semibold leading-snug text-onmedia">{p.title}</h3>
+                <p className="mt-1 max-h-0 overflow-hidden text-sm text-onmedia/75 opacity-0 transition-all duration-500 group-hover:max-h-12 group-hover:opacity-100">
                   {p.description} · View on Behance
                 </p>
               </div>

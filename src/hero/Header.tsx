@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import ThemeToggle from './ThemeToggle'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -110,6 +111,7 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <a
               href="#contact"
               className="btn-grad group flex items-center gap-2 rounded-full border border-snow/30 px-5 py-2.5 text-sm font-medium transition-colors hover:border-violet hover:bg-violet/15"

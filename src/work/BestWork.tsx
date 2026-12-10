@@ -168,16 +168,16 @@ function VideoCard({ video, previewing, onPreview, onOpen }: CardProps) {
           aria-hidden="true"
           className={`pointer-events-none absolute inset-[-12%] transition-opacity duration-500 [&>iframe]:h-full [&>iframe]:w-full ${visible && previewing ? 'opacity-100' : 'opacity-0'}`}
         />
-        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent" />
+        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-scrim/85 via-scrim/10 to-transparent" />
         <span className="pointer-events-none absolute inset-x-5 bottom-5 flex items-end justify-between sm:inset-x-6 sm:bottom-6">
           <span>
             <span className="block text-xs tabular-nums tracking-[0.3em] text-cyan">{video.number}</span>
-            <span className="mt-1 block text-lg font-semibold text-snow sm:text-xl">
-              <span className="hover-gradient-text">{video.label}</span>
+            <span className="mt-1 block text-lg font-semibold text-onmedia sm:text-xl">
+              <span className="hover-gradient-text [--color-snow:var(--color-onmedia)]">{video.label}</span>
             </span>
           </span>
-          <span className="grid h-11 w-11 place-items-center rounded-full border border-snow/30 bg-navy-950/50 backdrop-blur transition-colors duration-500 group-hover:border-cyan">
-            <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4 fill-snow" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          <span className="grid h-11 w-11 place-items-center rounded-full border border-onmedia/30 bg-scrim/50 backdrop-blur transition-colors duration-500 group-hover:border-cyan">
+            <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4 fill-onmedia" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
           </span>
         </span>
       </button>

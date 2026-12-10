@@ -78,7 +78,7 @@ export default function Showreel() {
             <button
               onClick={toggleSound}
               aria-pressed={!muted}
-              className="btn-grad rounded-full border border-snow/30 bg-navy-950/60 px-4 py-2 text-xs font-medium text-snow backdrop-blur transition-colors hover:border-cyan hover:text-cyan"
+              className="btn-grad rounded-full border border-onmedia/30 bg-scrim/60 px-4 py-2 text-xs font-medium text-onmedia backdrop-blur transition-colors hover:border-cyan hover:text-cyan"
             >
               {muted ? 'Play with sound' : 'Mute'}
             </button>

@@ -119,7 +119,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={status.kind === 'sending'}
-              className="btn-grad rounded-full bg-violet px-8 py-3.5 text-sm font-semibold text-snow transition-transform duration-300 hover:-translate-y-0.5 disabled:opacity-60"
+              className="btn-grad rounded-full bg-violet px-8 py-3.5 text-sm font-semibold text-onmedia transition-transform duration-300 hover:-translate-y-0.5 disabled:opacity-60"
             >
               Send message
             </button>
