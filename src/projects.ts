@@ -3,6 +3,7 @@
 export type Project = { slug: string; title: string; category: string; year: number; description: string; link: string; w: number; h: number }
 
 export const PROJECTS: Project[] = [
+  { slug: "tank-warfare-mobile-game-ui-ux-design", title: "Tank Warfare — Mobile Game UI/UX Design", category: "Game UI/UX Design", year: 2026, description: "Mobile game UI/UX case study", link: "https://www.behance.net/gallery/259833941/Tank-Warfare-Mobile-Game-UIUX-Design", w: 404, h: 316 },
   { slug: "black-myth-wukong-cinematic-trailer-ai-concept", title: "Black Myth Wukong Cinematic Trailer AI Concept", category: "AI Cinematic", year: 2026, description: "AI-generated concept trailer", link: "https://www.behance.net/gallery/253479117/Black-Myth-Wukong-Cinematic-Trailer-AI-Concept", w: 404, h: 316 },
   { slug: "jelly-smash", title: "Jelly Smash", category: "Game Trailer", year: 2025, description: "Game trailer", link: "https://www.behance.net/gallery/235333957/Jelly-Smash", w: 404, h: 316 },
   { slug: "super-market-simulator", title: "Super Market Simulator", category: "Game Trailer", year: 2025, description: "Game trailer", link: "https://www.behance.net/gallery/235332553/Super-Market-Simulator", w: 404, h: 316 },
