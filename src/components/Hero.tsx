@@ -51,7 +51,7 @@ export default function Hero() {
 
   const toggleSound = () => {
     const func = muted ? 'unMute' : 'mute'
-    frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*')
+    frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), 'https://www.youtube-nocookie.com')
     setMuted(!muted)
   }
 
