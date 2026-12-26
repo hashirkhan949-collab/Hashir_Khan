@@ -108,7 +108,7 @@ export default function Experience() {
           Experience and skills
         </p>
         <h2 data-head className="mt-5 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-          Eight years across game studios and agencies.
+          Nine years across game studios and agencies.
         </h2>
 
         <dl data-head className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4">

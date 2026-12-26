@@ -8,13 +8,13 @@ export const LINKS = {
 }
 
 export const INTRO =
-  'Lead Game UI/UX Designer, 2D/3D Animator and Motion Graphics Designer. Eight years across OBJECTS, 3TECHNO, MINDAQUA and TECHVENTER, working independently since 2017.'
+  'Lead Game UI/UX Designer, 2D/3D Animator and Motion Graphics Designer. Nine years across OBJECTS, 3TECHNO, MINDAQUA and TECHVENTER, working independently since 2017.'
 
 export const HEADLINE = ['Game UI/UX.', 'Motion.', '3D.']
 
 // ---- Experience & skills (real content from the previous site) ----
 export const STATS = [
-  { value: 8, suffix: '+', label: 'Years' },
+  { value: 9, suffix: '+', label: 'Years' },
   { value: 4, suffix: '', label: 'Studios' },
   { value: 2, suffix: '', label: 'Awards' },
   { value: 12, suffix: '', label: 'Projects' },
@@ -68,7 +68,7 @@ export const CONTACT_EMAIL = 'Hashirkhan949@gmail.com'
 export const ABOUT = {
   title: 'Designing at the intersection of play and precision.',
   paragraphs: [
-    'I lead 2D/3D animation, motion graphics and game UI/UX, from concept to shipped product. Eight years across game studios and agencies: OBJECTS, 3TECHNO, MINDAQUA, TECHVENTER.',
+    'I lead 2D/3D animation, motion graphics and game UI/UX, from concept to shipped product. Nine years across game studios and agencies: OBJECTS, 3TECHNO, MINDAQUA, TECHVENTER.',
     'I build HUDs, menus, onboarding flows and game trailers in Blender, optimise 3D models and textures, and craft the motion language that ties products together. AI-assisted workflows are part of my daily practice.',
   ],
   philosophy:
@@ -108,7 +108,7 @@ export const ABOUT_STORY = {
   ],
   // verified numbers from the previous portfolio (see STATS / EXPERIENCE above)
   stats: [
-    { value: 8, suffix: '+', label: 'Years of experience' },
+    { value: 9, suffix: '+', label: 'Years of experience' },
     { value: 4, suffix: '', label: 'Studios & agencies' },
     { value: 2, suffix: '', label: 'Industry awards' },
   ],
