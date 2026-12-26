@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hashir.portfolio26.workers.dev/sitemap.xml
