@@ -47,16 +47,29 @@ export default function ScrollVideo({ sources, poster, width, height, controller
     el.addEventListener('seeked', apply, { signal: abort.signal })
 
     // load once, fully buffered; fall back to streaming the file if fetch fails
-    fetch(chosen.src, { signal: abort.signal })
-      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
-      .then((blob) => {
-        blobUrl = URL.createObjectURL(blob)
-        el.src = blobUrl
-      })
-      .catch((err: unknown) => {
-        if (err instanceof DOMException && err.name === 'AbortError') return
-        el.src = chosen.src
-      })
+    const load = () =>
+      fetch(chosen.src, { signal: abort.signal })
+        .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+        .then((blob) => {
+          blobUrl = URL.createObjectURL(blob)
+          el.src = blobUrl
+        })
+        .catch((err: unknown) => {
+          if (err instanceof DOMException && err.name === 'AbortError') return
+          el.src = chosen.src
+        })
+
+    // the video is MBs; start fetching only when About is about one and a half screens away,
+    // so the first page load stays light and the frames are still buffered before scrubbing
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return
+        io.disconnect()
+        void load()
+      },
+      { rootMargin: '150% 0px' },
+    )
+    io.observe(el)
 
     const ctrl = controller.current
     ctrl.seek = (progress) => {
@@ -72,6 +85,7 @@ export default function ScrollVideo({ sources, poster, width, height, controller
 
     return () => {
       ctrl.seek = null
+      io.disconnect()
       abort.abort()
       mm.revert()
       el.removeAttribute('src')
