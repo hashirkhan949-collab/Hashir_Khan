@@ -146,7 +146,7 @@ function VideoCard({ video, previewing, onPreview, onOpen }: CardProps) {
         className="relative block aspect-video w-full overflow-hidden rounded-2xl border border-edge/70 bg-panel text-left transition-colors duration-500 group-hover:border-violet/60"
       >
         <img
-          src={`https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`}
+          src={`https://i.ytimg.com/vi/${video.id}/${video.thumb ?? 'maxresdefault'}.jpg`}
           onLoad={(e) => {
             // YouTube serves a 120px grey placeholder when no maxres thumbnail exists
             const img = e.currentTarget
@@ -156,6 +156,7 @@ function VideoCard({ video, previewing, onPreview, onOpen }: CardProps) {
             const img = e.currentTarget
             if (!img.src.includes('hqdefault')) img.src = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`
           }}
+          style={{ objectViewBox: video.thumbView }}
           alt=""
           loading="lazy"
           width={1280}

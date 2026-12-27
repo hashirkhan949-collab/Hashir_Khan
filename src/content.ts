@@ -12,12 +12,14 @@ export const INTRO =
 
 export const HEADLINE = ['Game UI/UX.', 'Motion.', '3D.']
 
+import { PROJECTS } from './projects'
+
 // ---- Experience & skills (real content from the previous site) ----
 export const STATS = [
   { value: 9, suffix: '+', label: 'Years' },
   { value: 4, suffix: '', label: 'Studios' },
   { value: 2, suffix: '', label: 'Awards' },
-  { value: 12, suffix: '', label: 'Projects' },
+  { value: PROJECTS.length, suffix: '', label: 'Projects' },
 ]
 
 export type Role = { company: string; role: string; place: string; award?: string; summary: string }
@@ -115,12 +117,13 @@ export const ABOUT_STORY = {
 } as const
 
 // Best work: neutral labels until verified project titles are available.
-export const BEST_WORK = [
+// `thumb`: set when YouTube has no maxres image for that video. `thumbView` crops its black bars.
+export const BEST_WORK: readonly { url: string; label: string; thumb?: string; thumbView?: string }[] = [
   { url: 'https://youtu.be/bZO5s_Tp6s0', label: 'Project 01' },
-  { url: 'https://youtu.be/mUEk85qval8', label: 'Project 02' },
+  { url: 'https://youtu.be/mUEk85qval8', label: 'Project 02', thumb: 'sddefault', thumbView: 'inset(20.5% 0)' },
   { url: 'https://youtu.be/gGVFJD1hDBM', label: 'Project 03' },
   { url: 'https://youtu.be/kjBqx8OD2dU', label: 'Project 04' },
-] as const
+]
 
 // UI/UX destinations: add `href` when a real deployed link exists; until then it shows as coming soon.
 export const UIUX_DESTINATIONS: readonly { title: string; text: string; href?: string }[] = [
