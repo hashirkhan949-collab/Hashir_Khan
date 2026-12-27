@@ -126,6 +126,6 @@ export const BEST_WORK = [
 export const UIUX_DESTINATIONS: readonly { title: string; text: string; href?: string }[] = [
   { title: 'Live Website', text: 'Direct link to the deployed website.' },
   { title: 'Live Dashboard', text: 'Direct link to the deployed dashboard.' },
-  { title: 'UI/UX Case Studies', text: 'Detailed design decisions and process.' },
-  { title: 'Interactive Prototypes', text: 'Clickable prototypes, when available.' },
+  { title: 'UI/UX Case Studies', text: 'ZUPP soda app: detailed design decisions and process.', href: '/zupp/' },
+  { title: 'Interactive Prototypes', text: 'ZUPP soda app: mix a drink and try every button.', href: '/zupp/play/' },
 ]

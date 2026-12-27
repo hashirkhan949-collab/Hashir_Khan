@@ -15,10 +15,7 @@ export default function UiuxComingSoon() {
         const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top 75%', once: true } })
         tl.from('[data-head]', { y: 36, opacity: 0, duration: 1, stagger: 0.1, ease: 'expo.out' })
           .from('[data-soon-card]', { y: 48, opacity: 0, duration: 1, ease: 'expo.out' }, '<0.25')
-          .from('[data-wire]', { scaleX: 0, transformOrigin: 'left center', duration: 0.8, stagger: 0.06, ease: 'expo.out' }, '<0.3')
           .from('[data-dest]', { y: 20, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'expo.out' }, '<0.1')
-        // slow scanning highlight across the wireframe
-        gsap.fromTo('[data-scan]', { xPercent: -100 }, { xPercent: 340, duration: 5.5, ease: 'sine.inOut', repeat: -1, repeatDelay: 1.5 })
       }, root)
       return () => ctx.revert()
     })
@@ -38,44 +35,30 @@ export default function UiuxComingSoon() {
         <div data-soon-card className="mt-14 rounded-3xl bg-gradient-to-r from-violet/70 via-[#4f7cf7]/40 to-cyan/70 p-px">
           <div className="grid gap-10 rounded-[calc(1.5rem-1px)] bg-navy-900 p-7 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:p-14">
             <div className="flex flex-col justify-center">
-              <p className="text-xs font-medium uppercase tracking-[0.3em] text-fog">UI/UX Case Studies</p>
+              <p className="text-xs font-medium uppercase tracking-[0.3em] text-fog">UI/UX case study</p>
               <p className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-                <span className="text-accent-gradient">Coming Soon</span>
+                <span className="text-accent-gradient">ZUPP soda app</span>
               </p>
               <p className="mt-5 max-w-md text-base leading-relaxed text-fog">
-                Currently preparing a collection of product interfaces, web experiences and interactive dashboards.
+                How do you pick a flavour you can’t taste? A self-initiated concept: brand, app, 3D cans and a prototype you can use.
               </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="/zupp/" className="btn-grad rounded-full border border-violet bg-violet px-5 py-3 text-sm font-medium text-onmedia">Read the case study</a>
+                <a href="/zupp/play/" className="btn-grad rounded-full border border-edge px-5 py-3 text-sm font-medium text-snow transition-colors hover:border-violet/60">Try the prototype</a>
+              </div>
             </div>
 
-            {/* wireframe-style visual (decorative) */}
-            <div aria-hidden="true" className="relative overflow-hidden rounded-2xl border border-edge bg-navy-950/70 p-4 sm:p-5">
-              <span data-scan className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-cyan/[0.07] to-transparent" />
-              <div className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-edge" /><span className="h-2 w-2 rounded-full bg-edge" /><span className="h-2 w-2 rounded-full bg-edge" />
-                <span data-wire className="ml-3 h-2 flex-1 rounded-full bg-edge/70" />
-              </div>
-              <div className="mt-4 grid grid-cols-[4.5rem_1fr] gap-3">
-                <div className="space-y-2 rounded-lg border border-edge/70 p-2">
-                  {[0, 1, 2, 3].map((i) => <span key={i} data-wire className={`block h-1.5 rounded-full ${i === 1 ? 'bg-violet/70' : 'bg-edge'}`} />)}
-                </div>
-                <div className="space-y-3">
-                  <div className="grid grid-cols-3 gap-2">
-                    {['bg-violet/50', 'bg-[#4f7cf7]/45', 'bg-cyan/50'].map((c) => (
-                      <div key={c} className="rounded-lg border border-edge/70 p-2">
-                        <span data-wire className={`block h-1.5 w-2/3 rounded-full ${c}`} />
-                        <span data-wire className="mt-2 block h-1 w-1/2 rounded-full bg-edge" />
-                      </div>
-                    ))}
-                  </div>
-                  <div className="flex h-20 items-end gap-1.5 rounded-lg border border-edge/70 p-2">
-                    {[40, 65, 50, 80, 58, 92, 70].map((h, i) => (
-                      <span key={i} data-wire className="flex-1 rounded-sm bg-gradient-to-t from-violet/50 to-cyan/50" style={{ height: `${h}%` }} />
-                    ))}
-                  </div>
-                  <span data-wire className="block h-1.5 w-3/4 rounded-full bg-edge" />
-                </div>
-              </div>
-            </div>
+            <a href="/zupp/" aria-label="Open the ZUPP case study" className="group block overflow-hidden rounded-2xl">
+              <img
+                src="/zupp/img/cover.webp"
+                alt="ZUPP soda can and the app's taste dial on a cherry red background"
+                width={1600}
+                height={1200}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+              />
+            </a>
           </div>
         </div>
 
